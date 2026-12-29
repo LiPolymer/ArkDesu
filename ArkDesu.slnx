@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ArkDesu.csproj" />
+  <Project Path="src/ArkSpine.Core/ArkSpine.Core.csproj" />
+  <Project Path="src/Spine.Runtime/Spine.Runtime.csproj" />
+</Solution>

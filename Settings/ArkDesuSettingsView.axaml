@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:icx="using:FluentIcons.Avalonia.Fluent.Markup"
+             xmlns:icons="using:FluentIcons.Avalonia.Fluent"
+             x:Class="ArkDesu.Settings.ArkDesuSettingsView">
+    <StackPanel Spacing="6">
+        <TextBlock Classes="section" Text="动画帧率" Margin="0,4,0,4" />
+        <ui:FASettingsExpander Header="接通电源时帧率"
+                               IconSource="{icx:FluentIconSource Icon=Flash}"
+                               Description="连接外部电源时干员 Spine 动画的目标渲染帧率（FPS），修改后立即生效。">
+            <ui:FASettingsExpander.Footer>
+                <NumericUpDown x:Name="AcFpsBox" MinWidth="128" Minimum="10" Maximum="120" Increment="5"
+                               FormatString="0" ValueChanged="OnFpsChanged" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="使用电池时帧率"
+                               IconSource="{icx:FluentIconSource Icon=BatteryCharge}"
+                               Description="使用电池供电时自动切换至省电帧率（FPS）。">
+            <ui:FASettingsExpander.Footer>
+                <NumericUpDown x:Name="BatteryFpsBox" MinWidth="128" Minimum="10" Maximum="60" Increment="5"
+                               FormatString="0" ValueChanged="OnFpsChanged" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <TextBlock x:Name="PowerStatusText" FontSize="12" Margin="2,2,0,4"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+
+        <TextBlock Classes="section" Text="语音与互动" />
+        <ui:FASettingsExpander Header="默认语音语种"
+                               IconSource="{icx:FluentIconSource Icon=LocalLanguage}"
+                               Description="当干员元素的语音语种设为「跟随插件设置」时使用此语种。">
+            <ui:FASettingsExpander.Footer>
+                <ComboBox x:Name="DefaultLangBox" MinWidth="156" SelectionChanged="OnDefaultLangChanged" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="语音播放控制"
+                               IconSource="{icx:FluentIconSource Icon=SpeakerMute}"
+                               Description="立即中止当前正在播放的干员互动语音。">
+            <ui:FASettingsExpander.Footer>
+                <Button Click="OnStopVoiceClick">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <icons:FluentIcon Icon="Stop" FontSize="14" VerticalAlignment="Center" />
+                        <TextBlock Text="停止语音" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+
+        <TextBlock Classes="section" Text="本地资源缓存" />
+        <ui:FASettingsExpander x:Name="CacheExpander"
+                               Header="干员模型与语音缓存"
+                               IconSource="{icx:FluentIconSource Icon=FolderZip}"
+                               Description="正在统计缓存占用…">
+            <ui:FASettingsExpander.Footer>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Click="OnRefreshCacheClick" ToolTip.Tip="刷新缓存统计">
+                        <icons:FluentIcon Icon="ArrowClockwise" FontSize="14" />
+                    </Button>
+                    <Button Content="打开目录" Click="OnOpenCacheClick" />
+                    <Button x:Name="ClearCacheButton" Content="清理缓存" Click="OnClearCacheClick" />
+                </StackPanel>
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <TextBlock x:Name="CachePathText" FontSize="12" Margin="2,2,0,0" TextWrapping="Wrap"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+    </StackPanel>
+</UserControl>

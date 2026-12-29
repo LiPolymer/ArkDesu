@@ -1,0 +1,12 @@
+{
+  "id": "arkdesu",
+  "name": "ArkDesu",
+  "version": "0.1.0",
+  "author": "LiPolymer",
+  "description": "在 Desuwa 桌面壁纸上展示明日方舟干员基建小人与动态立绘（基于 HelloWRC/ArkSpine 重制）。",
+  "url": "https://github.com/LiPolymer/ArkDesu",
+  "icon": "icon.png",
+  "readme": "README.md",
+  "entryAssembly": "ArkDesu.dll",
+  "minApiVersion": "1.0.0"
+}

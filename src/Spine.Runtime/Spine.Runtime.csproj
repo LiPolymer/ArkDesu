@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- The 3.8 runtime includes OrderedDictionary, also introduced by .NET 9. -->
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>ArkSpine.Spine38</AssemblyName>
+    <Version>3.8.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../vendor/spine-csharp/src/**/*.cs" LinkBase="Runtime" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,119 @@
+<editing:FloatingToolWindow xmlns="https://github.com/avaloniaui"
+        xmlns:editing="using:Desuwa.Framework.Editing"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:icons="using:FluentIcons.Avalonia.Fluent"
+        xmlns:ui="using:ArkDesu.UI"
+        x:Class="ArkDesu.UI.ModelPickerWindow"
+        Heading="选择干员与时装"
+        Width="700"
+        Height="530"
+        MinWidth="540"
+        MinHeight="380">
+    <Window.Styles>
+        <Style Selector="Border.badge">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="6,1" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.badge TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style Selector="Border.badge.accent">
+            <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.badge.accent TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="8,6" />
+        </Style>
+    </Window.Styles>
+
+    <editing:FloatingToolWindow.HeaderDetail>
+        <TextBlock x:Name="HeaderSummary" FontSize="13" TextTrimming="CharacterEllipsis"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+    </editing:FloatingToolWindow.HeaderDetail>
+    <editing:FloatingToolWindow.HeaderActions>
+        <Button x:Name="RefreshButton" Classes="tool" Width="32" Height="32" Padding="0"
+                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                Click="OnRefreshClick" AutomationProperties.Name="刷新在线索引" ToolTip.Tip="刷新在线干员索引">
+            <icons:FluentIcon Icon="ArrowClockwise" FontSize="15" />
+        </Button>
+    </editing:FloatingToolWindow.HeaderActions>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="16,2,16,10">
+            <TextBox x:Name="SearchBox" PlaceholderText="搜索干员名称、外文名或时装…" TextChanged="OnFilterChanged" />
+            <ComboBox x:Name="RarityBox" Grid.Column="1" Width="108" SelectionChanged="OnRarityChanged" />
+            <CheckBox x:Name="CachedOnlyBox" Grid.Column="2" Content="仅已下载" VerticalAlignment="Center" IsCheckedChanged="OnCachedOnlyChanged" />
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,10,*" Margin="16,0,16,0">
+            <Border Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                    BorderThickness="1"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    CornerRadius="6"
+                    Padding="4">
+                <ListBox x:Name="OperatorList" SelectionChanged="OnOperatorSelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="ui:OperatorListItem">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                    <Border Classes="badge" IsVisible="{Binding HasRarity}">
+                                        <TextBlock Text="{Binding RarityText}" />
+                                    </Border>
+                                    <TextBlock Text="{Binding OutfitCountText}" FontSize="12"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+            <Border Grid.Column="2"
+                    Background="{DynamicResource SubtleFillColorSecondaryBrush}"
+                    BorderThickness="1"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    CornerRadius="6"
+                    Padding="4">
+                <ListBox x:Name="OutfitList" SelectionChanged="OnOutfitSelectionChanged" DoubleTapped="OnOutfitDoubleTapped">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="ui:OutfitListItem">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <Border Classes="badge" IsVisible="{Binding IsCached}">
+                                        <TextBlock Text="已缓存" />
+                                    </Border>
+                                    <Border Classes="badge accent" IsVisible="{Binding IsCurrent}">
+                                        <TextBlock Text="当前" />
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="16,10,28,14">
+            <StackPanel Spacing="4" VerticalAlignment="Center">
+                <TextBlock x:Name="StatusText" FontSize="12"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           Text="正在加载干员目录…" />
+                <ProgressBar x:Name="DownloadProgress" IsVisible="False" Minimum="0" Maximum="100" Height="4" />
+            </StackPanel>
+            <Button Grid.Column="1" Content="取消" MinWidth="76" Click="OnCancelClick" />
+            <Button x:Name="ConfirmButton" Grid.Column="2" Content="选择并应用" Classes="accent" MinWidth="92" IsEnabled="False" Click="OnConfirmClick" />
+        </Grid>
+    </Grid>
+</editing:FloatingToolWindow>

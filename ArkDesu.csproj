@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <Version>0.1.0</Version>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <DefaultItemExcludes>$(DefaultItemExcludes);src\**;vendor\**</DefaultItemExcludes>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Desuwa.Framework" Version="1.0.0-alpha.1" />
+        <PackageReference Include="Avalonia.Skia" Version="12.2.1" ExcludeAssets="runtime;native" />
+        <PackageReference Include="FluentAvaloniaUI" Version="3.1.0" ExcludeAssets="runtime;native" />
+        <PackageReference Include="FluentIcons.Avalonia.Fluent" Version="2.1.345" ExcludeAssets="runtime;native" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="src\ArkSpine.Core\ArkSpine.Core.csproj" />
+        <ProjectReference Include="src\Spine.Runtime\Spine.Runtime.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="README.md" CopyToOutputDirectory="PreserveNewest" />
+        <None Update="icon.png">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+</Project>

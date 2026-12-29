@@ -1,0 +1,30 @@
+ArkSpine third-party notices
+
+OhMyLockScreen.PluginSdk, OhMyLockScreen.PluginSdk.Core, OhMyLockScreen.Shared, OhMyLockScreen.Core and OhMyLockScreen.VideoSurface
+Used through the host plugin API. The host provides the runtime assemblies.
+LGPL-3.0-only. See LGPL-3.0.txt, GPL-3.0.txt and OMLS.txt for the linking permission.
+Corresponding sources: https://github.com/HelloWRC/OhMyLockScreen/tree/76ba2844a37d31415c063564e633eb002b6300f6
+A compatible replacement SDK can be selected using scripts/Build.ps1 -SdkFeed ... -SdkVersion ...
+
+Spine C# runtime 3.8, Esoteric Software LLC
+https://github.com/EsotericSoftware/spine-runtimes/tree/8b4844bd4b193ba9e54487ed397a777993cbad56/spine-csharp
+See spine-3.8.txt for the upstream repository license and Spine-Runtimes.txt for the current agreement.
+The Spine runtime is licensed separately. The source headers include the notices for the bundled JSON decoder.
+
+SharpDX, SharpDX.Direct3D11 and SharpDX.DXGI 4.2.0
+https://github.com/sharpdx/SharpDX
+MIT license. See SharpDX.txt.
+
+NVorbis 0.10.5
+https://github.com/NVorbis/NVorbis
+MIT license. See NVorbis.txt.
+
+StbImageSharp 2.30.15
+https://github.com/StbSharp/StbImageSharp#license
+Public domain option of the project's public domain or MIT dual license.
+
+Catalog references only
+https://github.com/isHarryh/Ark-Models
+https://github.com/isHarryh/Ark-Voice
+Arknights characters, models and voice assets belong to their respective rights holders.
+No game models, voice tracks or other game media are distributed in this package.
